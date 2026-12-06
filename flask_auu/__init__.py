@@ -28,8 +28,13 @@ def create_app(test_config=None):
     # flush needed as stdout is BUFFERED
     print('Database created...', flush=True)
 
+    # if test_config is None:
+    #     # load the instance config, if it exists, when not testing
+    #     app.config.from_mapping(test_config)
+    # Honor explicit test settings and let the Flask CLI use environment overrides.
     if test_config is None:
-        # load the instance config, if it exists, when not testing
+        app.config.from_prefixed_env()
+    else:
         app.config.from_mapping(test_config)
 
     #ensure the instance folder exists - Flask does it not automatically

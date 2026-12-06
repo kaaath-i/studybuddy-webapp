@@ -7,6 +7,7 @@ import click
 # current app is object that points to flask application
 # g is a special object, unique for each request -> stores data
 from flask import current_app, g
+from flask.cli import with_appcontext
 
 def get_db():
         print('get_db(): before db is accessed...', flush=True)
@@ -51,7 +52,10 @@ def init_db():
 #defines command line command init-db that calls init_db function
 #   and shows success message to the user
 # DO: flask --app flask_auu init-db BEFORE db is used
+# @click.command('init-db')
+# A directly registered Click command needs a Flask app context for current_app and g.
 @click.command('init-db')
+@with_appcontext
 def init_db_command():
     """Clear the existing data and create new tables."""
     init_db()
