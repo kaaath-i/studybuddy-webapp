@@ -2,3 +2,7 @@
 flask-newest-version
 instance/
 .DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.env
