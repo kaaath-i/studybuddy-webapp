@@ -1,3 +1,4 @@
+# .gitignore
 flask-newest-version
 instance/
 .DS_Store
